@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wikibook | Ella Lee</title>
   <meta name="description" content="Book design by Ella Lee based on the Wikipedia entry for Magic.">
-  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link href="style.css" rel="stylesheet">
 </head>
 <body>
@@ -13,8 +15,8 @@
     <div class="container">
       <a class="logo" href="index.html">Ella Lee</a>
       <ul>
+        <li><a href="index.html#work" aria-current="page">Work</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="index.html">Projects</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </div>
@@ -22,6 +24,7 @@
   <main>
     <article class="page">
       <div class="container">
+        <a class="back" href="index.html#work">&larr; All work</a>
         <h1>Wikibook</h1>
         <img class="narrow" src="images/book-hero.jpg" alt="Front cover and spine of the Magic book">
         <div class="project-body">
@@ -43,7 +46,15 @@
     </article>
   </main>
   <footer>
-    <div class="container">&copy; 2026 Ella Lee</div>
+    <div class="container footer-inner">
+      <p class="footer-name">Ella Lee</p>
+      <div class="footer-links">
+        <a class="text-link" href="mailto:lsy051104@gmail.com">lsy051104@gmail.com</a>
+        <a class="text-link" href="about.html">About</a>
+        <a class="text-link" href="index.html#work">Work</a>
+      </div>
+      <p class="footer-small">&copy; 2026 Ella Lee · New York / Korea</p>
+    </div>
   </footer>
 </body>
 </html>
