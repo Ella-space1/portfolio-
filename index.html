@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ella Lee, Graphic Designer</title>
+  <title>Ella Lee: graphic designer, worldbuilder, storyteller</title>
   <meta name="description" content="Ella Lee is a graphic designer working in print, branding, and interactive web design, studying Communication Design at Parsons School of Design.">
-  <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link href="style.css" rel="stylesheet">
 </head>
 <body>
@@ -13,84 +15,120 @@
     <div class="container">
       <a class="logo" href="index.html">Ella Lee</a>
       <ul>
+        <li><a href="index.html#work">Work</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="index.html">Projects</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
     </div>
   </nav>
   <main>
     <section class="hero">
-      <div class="container hero-inner">
-        <div>
-          <h1>I'm Ella Lee, a graphic designer studying Communication Design at Parsons School of Design.</h1>
-          <p>I work in print, branding, and interactive web design.</p>
-        </div>
-        <div class="hero-meta">
-          <div>Based in New York / Korea</div>
-          <div>Parsons, class of 2027</div>
-          <div>Selected works, 2023-2026</div>
+      <div class="container">
+        <h1 class="hero-title" aria-label="Graphic designer, worldbuilder, storyteller.">
+          <span>Graphic designer,</span>
+          <span>worldbuilder,</span>
+          <span>storyteller.</span>
+        </h1>
+        <div class="hero-foot">
+          <p class="hero-intro">I'm Ella Lee, a Communication Design student at Parsons. I work in print, branding and web, and right now I'm making a script for a village that never existed.</p>
+          <dl class="hero-meta">
+            <dt>Based</dt><dd>New York / Korea</dd>
+            <dt>Study</dt><dd>Parsons, class of 2027</dd>
+            <dt>Work</dt><dd>2023–2026</dd>
+          </dl>
         </div>
       </div>
     </section>
-    <section>
+    <section class="work" id="work">
       <div class="container">
+        <div class="section-head">
+          <h2>Selected work</h2>
+          <span class="label">06 projects</span>
+        </div>
         <a class="featured-card" href="lithoscript.html">
-          <img src="images/litho-cover.jpg" alt="The LithoScript alphabet written by hand in coffee ink">
+          <div class="media"><img src="images/litho-cover.jpg" alt="The LithoScript alphabet written by hand in coffee ink"></div>
           <div class="featured-content">
+            <span class="num feat-num">01</span>
             <span class="category">Thesis in progress, 2026–2027</span>
-            <h2>LithoScript</h2>
+            <h3>LithoScript</h3>
             <p>A writing system for a village that never existed, from carved words to a typeface you can download.</p>
-          </div>
-        </a>
-        <a class="featured-card" href="Signboard.html">
-          <img src="images/plaque-mockup.jpg" alt="Framed Seongnam City accessibility plaque on a wall">
-          <div class="featured-content">
-            <span class="category">UDCenter, 2023</span>
-            <h2>Plaque</h2>
-            <p>The plaque Seongnam gives to restaurants and cafes that install wheelchair ramps.</p>
+            <span class="read-more">Read the case</span>
           </div>
         </a>
         <div class="project-grid">
-          <a class="project-card" href="logos.html">
-            <img src="images/business-cards.jpg" alt="Business card mockup with the Haedam logo" loading="lazy">
+          <a class="project-card" href="Signboard.html">
+            <div class="media"><img src="images/plaque-mockup.jpg" alt="Framed Seongnam City accessibility plaque on a wall" loading="lazy"></div>
             <div class="project-info">
-              <span class="category">K&amp;S Design Company, 2024</span>
-              <h2>Logos</h2>
-              <p>Three logos from my internship, all selected and used on business cards.</p>
+              <span class="num">02</span>
+              <div>
+                <h3>Plaque</h3>
+                <p>The plaque Seongnam gives to restaurants and cafes that install wheelchair ramps.</p>
+                <span class="category">UDCenter, 2023</span>
+              </div>
+            </div>
+          </a>
+          <a class="project-card" href="logos.html">
+            <div class="media"><img src="images/business-cards.jpg" alt="Business card mockup with the Haedam logo" loading="lazy"></div>
+            <div class="project-info">
+              <span class="num">03</span>
+              <div>
+                <h3>Logos</h3>
+                <p>Three logos from my internship, all selected and used on business cards.</p>
+                <span class="category">K&amp;S Design Company, 2024</span>
+              </div>
             </div>
           </a>
           <a class="project-card" href="xenolog.html">
-            <img src="images/xenolog-card.jpg" alt="XENOLOG globe, black on bright yellow" loading="lazy">
+            <div class="media"><img src="images/xenolog-card.jpg" alt="XENOLOG globe, black on bright yellow" loading="lazy"></div>
             <div class="project-info">
-              <span class="category">Interactive web design experiment, 2025</span>
-              <h2>XENOLOG</h2>
-              <p>A website concept for people who report UFO sightings.</p>
+              <span class="num">04</span>
+              <div>
+                <h3>XENOLOG</h3>
+                <p>A website concept for people who report UFO sightings.</p>
+                <span class="category">Interactive web, 2025</span>
+              </div>
             </div>
           </a>
           <a class="project-card" href="book1.html">
-            <img src="images/book-hero.jpg" alt="Black hardcover book titled Magic with a gold eye on the cover" loading="lazy">
+            <div class="media"><img src="images/book-hero.jpg" alt="Black hardcover book titled Magic with a gold eye on the cover" loading="lazy"></div>
             <div class="project-info">
-              <span class="category">School project, 2024</span>
-              <h2>Wikibook</h2>
-              <p>A book made from Wikipedia's "Magic" entry.</p>
+              <span class="num">05</span>
+              <div>
+                <h3>Wikibook</h3>
+                <p>A book made from Wikipedia's "Magic" entry.</p>
+                <span class="category">School project, 2024</span>
+              </div>
             </div>
           </a>
           <a class="project-card" href="poster1.html">
-            <img src="images/poster-mockup.jpg" alt="Red and white Unconventional Minds poster on a wall" loading="lazy">
+            <div class="media"><img src="images/poster-mockup.jpg" alt="Red and white Unconventional Minds poster on a wall" loading="lazy"></div>
             <div class="project-info">
-              <span class="category">School project, 2024</span>
-              <h2>Poster</h2>
-              <p>An event poster set over Apple's "Here's to the crazy ones" text.</p>
+              <span class="num">06</span>
+              <div>
+                <h3>Poster</h3>
+                <p>An event poster set over Apple's "Here's to the crazy ones" text.</p>
+                <span class="category">School project, 2024</span>
+              </div>
             </div>
           </a>
         </div>
-        <a class="more-link" href="drawings.html">Drawings</a>
+        <div class="more">
+          <span class="label">Also</span>
+          <a class="more-link" href="drawings.html">Drawings</a>
+        </div>
       </div>
     </section>
   </main>
   <footer>
-    <div class="container">&copy; 2026 Ella Lee</div>
+    <div class="container footer-inner">
+      <p class="footer-name">Ella Lee</p>
+      <div class="footer-links">
+        <a class="text-link" href="mailto:lsy051104@gmail.com">lsy051104@gmail.com</a>
+        <a class="text-link" href="about.html">About</a>
+        <a class="text-link" href="index.html#work">Work</a>
+      </div>
+      <p class="footer-small">&copy; 2026 Ella Lee · New York / Korea</p>
+    </div>
   </footer>
 </body>
 </html>
