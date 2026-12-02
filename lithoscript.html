@@ -4,13 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LithoScript | Ella Lee</title>
-  <meta name="description" content="LithoScript, a writing system for a village that never existed. Communication Design thesis by Ella Lee, in progress.">
+  <meta name="description" content="LithoScript: Words That Remain. An online exhibition of a writing system for a village that never existed. Communication Design thesis by Ella Lee, in progress.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="preload" href="fonts/lithoscript.woff2" as="font" type="font/woff2" crossorigin>
   <link href="style.css" rel="stylesheet">
 </head>
-<body>
+<body class="exhibition">
   <nav>
     <div class="container">
       <a class="logo" href="index.html">Ella Lee</a>
@@ -21,123 +22,311 @@
       </ul>
     </div>
   </nav>
+
+  <!-- wayfinder: mini floor plan on desktop, room bar on mobile -->
+  <div class="ex-wayfinder" aria-hidden="true">
+    <div class="ex-wayfinder-plan"></div>
+    <p class="ex-wayfinder-text"><span class="ex-wayfinder-num">Entrance</span> <span class="ex-wayfinder-name">LithoScript</span></p>
+  </div>
+
   <main>
-    <article class="page">
+    <!-- ENTRANCE -->
+    <section class="ex-entrance room" id="entrance" data-room="0" data-name="LithoScript" data-num="Entrance">
       <div class="container">
         <a class="back" href="index.html#work">&larr; All work</a>
-        <h1>LithoScript</h1>
-        <img src="images/litho-cover.jpg" alt="The LithoScript alphabet written by hand in coffee ink on white paper">
-        <div class="project-body">
-          <div>
+        <p class="label ex-kicker">Online exhibition · Thesis in progress, 2026–2027</p>
+        <h1 class="ex-title">LithoScript <em>Words that remain</em></h1>
+        <div class="ex-entrance-grid">
+          <figure class="ex-entrance-img">
+            <img src="images/litho-cover.jpg" alt="The LithoScript alphabet written by hand in coffee ink on white paper">
+          </figure>
+          <div class="ex-entrance-text">
             <p class="lede">A writing system for a village that never existed.</p>
-            <p><em>How can an invented language make an imaginary world feel historically real?</em> This is my thesis in progress: two prototypes so far, with more to come before the graduation show.</p>
+            <p><em>How can an invented language make an imaginary world feel historically real?</em> This exhibition walks through my thesis as five rooms: the place, the first carved words, the hand that wrote them, the typeface they became, and what the village will leave behind.</p>
+            <dl class="details">
+              <dt>Type</dt><dd>Communication Design Thesis, Parsons (in progress)</dd>
+              <dt>Date</dt><dd>Fall 2026 – Spring 2027</dd>
+              <dt>Role</dt><dd>Concept, worldbuilding, type design, web</dd>
+              <dt>Tools</dt><dd>Pencil, coffee ink, Procreate, Illustrator, HTML/CSS/JS</dd>
+            </dl>
           </div>
-          <dl class="details">
-            <dt>Type</dt><dd>Communication Design Thesis, Parsons (in progress)</dd>
-            <dt>Date</dt><dd>Fall 2026 – Spring 2027</dd>
-            <dt>Role</dt><dd>Concept, worldbuilding, type design, web</dd>
-            <dt>Tools</dt><dd>Pencil, coffee ink, Procreate, Illustrator, HTML/CSS/JS</dd>
-            <dt>Links</dt><dd><a class="text-link" href="https://ella-space1.github.io/Thesis-Prototype1/" target="_blank" rel="noopener">Prototype I</a> · <a class="text-link" href="https://ella-space1.github.io/Prototype-II/" target="_blank" rel="noopener">Prototype II</a></dd>
-          </dl>
         </div>
 
-        <section class="case-section">
-          <h2><span>01</span>The question</h2>
-          <div class="case-text">
-            <p>LithoScript began with curiosity, not a problem to solve. Every language carries its culture inside it, so I wondered whether people would believe in a fictional culture and language if both were designed with enough care and consistency. The name joins <em>litho-</em> (stone) and <em>script</em> (writing): letters carved in stone, records on stone.</p>
+        <div class="ex-plan-wrap">
+          <div class="ex-plan-head">
+            <h2>Floor plan</h2>
+            <span class="label">5 rooms · about 4 minutes</span>
           </div>
-        </section>
-        <figure class="case-figure inset"><img src="images/litho-idea-note.jpg" alt="Handwritten idea note in black, yellow and red: the culture, four elements, word sketches and four rules" loading="lazy"><figcaption>First idea note: the culture, four elements, word sketches and four rules</figcaption></figure>
-
-        <section class="case-section">
-          <h2><span>02</span>A village in a mountain valley</h2>
-          <div class="case-text">
-            <p>Before the letters, I needed the people who would write them. I sketched an inland valley: a stream, plowland, houses around a market square, a hunting ground at the forest's edge, and a trade path leading out to a larger city. The villagers farm, gather and hunt. Few of them can read, so their symbols have to make sense without literacy, carved into stone that outlasts any one memory.</p>
-            <p>In this village, language takes two forms: words that move, spoken in conversation, and words that remain, left on signposts along the paths and in records that need to last. Those records have to be read by many people and survive the weather, so they are carved in stone. LithoScript is the written form, the words that remain.</p>
-            <p>I then grew the hand sketch into a detailed map with an AI image tool, to see how the place might feel at full scale.</p>
+          <div class="ex-plan-grid">
+            <svg class="ex-plan" viewBox="0 0 640 410" role="img" aria-labelledby="plan-title">
+              <title id="plan-title">Floor plan: enter at the lobby, walk through rooms I to V, exit through room V</title>
+              <defs>
+                <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="8" class="plan-hatch"/>
+                </pattern>
+              </defs>
+              <a href="#entrance"><rect class="plan-room" data-room="0" x="20" y="190" width="160" height="170"/></a>
+              <a href="#room-1"><rect class="plan-room" data-room="1" x="20" y="20" width="200" height="170"/></a>
+              <a href="#room-2"><rect class="plan-room plan-dark" data-room="2" x="220" y="20" width="200" height="170"/></a>
+              <a href="#room-3"><rect class="plan-room" data-room="3" x="420" y="20" width="200" height="170"/></a>
+              <a href="#room-4"><rect class="plan-room" data-room="4" x="420" y="190" width="200" height="170"/></a>
+              <a href="#room-5"><rect class="plan-room" data-room="5" x="180" y="190" width="240" height="170"/></a>
+              <!-- objects -->
+              <g class="plan-obj">
+                <rect x="36" y="36" width="44" height="30"/><rect x="92" y="36" width="44" height="30"/><rect x="160" y="36" width="44" height="58"/>
+                <ellipse cx="270" cy="150" rx="16" ry="9"/><ellipse cx="320" cy="156" rx="14" ry="8"/><ellipse cx="368" cy="148" rx="17" ry="10"/>
+                <rect x="440" y="140" width="80" height="30"/>
+                <circle cx="580" cy="320" r="13"/>
+                <rect x="440" y="206" width="50" height="34"/><rect x="500" y="206" width="50" height="34"/>
+              </g>
+              <g class="plan-plinth">
+                <rect x="200" y="208" width="40" height="40"/><rect x="252" y="208" width="40" height="40"/><rect x="304" y="208" width="40" height="40"/><rect x="356" y="208" width="40" height="40"/>
+              </g>
+              <!-- doors -->
+              <g class="plan-door">
+                <line x1="45" y1="360" x2="75" y2="360"/>
+                <line x1="45" y1="190" x2="75" y2="190"/>
+                <line x1="220" y1="85" x2="220" y2="125"/>
+                <line x1="420" y1="85" x2="420" y2="125"/>
+                <line x1="500" y1="190" x2="540" y2="190"/>
+                <line x1="420" y1="255" x2="420" y2="295"/>
+                <line x1="280" y1="360" x2="320" y2="360"/>
+              </g>
+              <!-- walking path -->
+              <path class="plan-path" d="M60 400 V105 H520 V275 H300 V396"/>
+              <path class="plan-arrow" d="M294 388 L300 398 L306 388"/>
+              <!-- labels -->
+              <g class="plan-label">
+                <text x="166" y="300" text-anchor="end" class="plan-num">In</text>
+                <text x="166" y="322" text-anchor="end">Entrance</text>
+                <text x="204" y="150" text-anchor="end" class="plan-num">I</text>
+                <text x="204" y="172" text-anchor="end">The Valley</text>
+                <text x="320" y="68" text-anchor="middle" class="plan-num plan-num-dark">II</text>
+                <text x="320" y="90" text-anchor="middle" class="plan-on-dark">Words on Stone</text>
+                <text x="580" y="68" text-anchor="end" class="plan-num">III</text>
+                <text x="604" y="90" text-anchor="end">The Scribe's Desk</text>
+                <text x="580" y="290" text-anchor="end" class="plan-num">IV</text>
+                <text x="560" y="345" text-anchor="end">The Type Room</text>
+                <text x="240" y="300" text-anchor="middle" class="plan-num">V</text>
+                <text x="240" y="322" text-anchor="middle">What Remains</text>
+                <text x="330" y="405" class="plan-small">Exit</text>
+              </g>
+            </svg>
+            <ol class="ex-tour">
+              <li><a href="#room-1"><span class="num">I</span><strong>The Valley</strong><span>Who would write this script, and where.</span></a></li>
+              <li><a href="#room-2"><span class="num">II</span><strong>Words on Stone</strong><span>Four elements, six carved words, and where they ran out.</span></a></li>
+              <li><a href="#room-3"><span class="num">III</span><strong>The Scribe's Desk</strong><span>Runes reshaped, then written in coffee ink with a wooden pen.</span></a></li>
+              <li><a href="#room-4"><span class="num">IV</span><strong>The Type Room</strong><span>A downloadable font. Write your own name in it.</span></a></li>
+              <li><a href="#room-5"><span class="num">V</span><strong>What Remains</strong><span>Four artifacts in preparation for the graduation show.</span></a></li>
+            </ol>
           </div>
-        </section>
-        <div class="gallery sketch-map">
-          <figure><img src="images/litho-village-sketch.jpg" alt="Pencil sketch of the village: mountains, stream, houses, market, plowland, hunting spot and a trade track" loading="lazy"><figcaption>Hand sketch of the valley</figcaption></figure>
-          <figure><img src="images/litho-village-map-ai.jpg" alt="Detailed illustrated map of a village in a mountain valley with a river" loading="lazy"><figcaption>Map detail generated with AI from my sketch</figcaption></figure>
         </div>
+      </div>
+    </section>
 
-        <section class="case-section">
-          <h2><span>03</span>Four elements, four rules</h2>
-          <div class="case-text">
-            <p>What matters most to people who live off the land? I narrowed it to four ideas: light, water, abundance and strength. Each became a base shape: a wave for water, an arrow for strength, a circle for abundance, a rising form for light.</p>
-            <p>Four rules turn shapes into words:</p>
-            <ol>
+    <!-- ROOM I -->
+    <section class="room" id="room-1" data-room="1" data-name="The Valley" data-num="Room I">
+      <div class="container">
+        <header class="room-head">
+          <p class="room-num"><span class="num">I</span> Room one</p>
+          <h2>The Valley</h2>
+          <div class="wall-text">
+            <p>LithoScript began with curiosity, not a problem to solve. Every language carries its culture inside it, so I wondered whether people would believe in a fictional culture and language if both were designed with enough care and consistency. The name joins <em>litho-</em> (stone) and <em>script</em> (writing).</p>
+            <p>Before the letters, I needed the people who would write them: an inland valley with a stream, plowland, houses around a market square, a hunting ground at the forest's edge, and a trade path out to a larger city. Few villagers can read, so their symbols have to make sense without literacy, carved into stone that outlasts any one memory.</p>
+          </div>
+        </header>
+        <div class="ex-hang ex-hang-valley">
+          <figure class="object">
+            <img src="images/litho-idea-note.jpg" alt="Handwritten idea note in black, yellow and red: the culture, four elements, word sketches and four rules" loading="lazy">
+            <figcaption class="obj-label"><span class="cat">Cat. 01</span><strong>First idea note</strong><span>Pen and highlighter on paper, 2026</span></figcaption>
+          </figure>
+          <figure class="object">
+            <img src="images/litho-village-sketch.jpg" alt="Pencil sketch of the village: mountains, stream, houses, market, plowland, hunting spot and a trade track" loading="lazy">
+            <figcaption class="obj-label"><span class="cat">Cat. 02</span><strong>The valley, first sketch</strong><span>Pencil on paper, 2026</span></figcaption>
+          </figure>
+          <figure class="object object-tall">
+            <img src="images/litho-village-map-ai.jpg" alt="Detailed illustrated map of a village in a mountain valley with a river" loading="lazy">
+            <figcaption class="obj-label"><span class="cat">Cat. 03</span><strong>The valley at full scale</strong><span>Generated with an AI image tool from Cat. 02</span><span class="ai-tag">AI-made</span></figcaption>
+          </figure>
+        </div>
+        <aside class="maker-note">
+          <span class="label">Maker's note</span>
+          <p>In this village, language takes two forms: words that move, spoken in conversation, and words that remain, left on signposts and in records that must survive the weather. LithoScript is the second kind.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ROOM II (dark room) -->
+    <section class="room room-dark" id="room-2" data-room="2" data-name="Words on Stone" data-num="Room II">
+      <div class="container">
+        <header class="room-head">
+          <p class="room-num"><span class="num">II</span> Room two</p>
+          <h2>Words on Stone</h2>
+          <div class="wall-text">
+            <p>What matters most to people who live off the land? I narrowed it to four ideas, each with a base shape: a wave for water, an arrow for strength, a circle for abundance, a rising form for light. Four rules turn shapes into words:</p>
+            <ol class="rules">
               <li>A base shape carries meaning on its own.</li>
               <li>Two shapes combined make a more complex idea.</li>
               <li>Repetition shows intensity or scale.</li>
               <li>Where a stroke starts and ends changes the meaning.</li>
             </ol>
           </div>
-        </section>
-        <figure class="case-figure inset framed"><img src="images/litho-six-words.jpg" alt="Six black word symbols built from circles, waves and arrows" loading="lazy"><figcaption>The six words: Forest, Harvest, Hunting, Path, River and Sun</figcaption></figure>
-
-        <section class="case-section">
-          <h2><span>04</span>Prototype I: Words on Stone</h2>
-          <div class="case-text">
-            <p>The first prototype is a web exhibition of six words, each shown as a stone fragment: Forest, Harvest, Hunting, Path, River and Sun. Every fragment page explains how to read its word (Forest is LIGHT + ABUNDANCE, overlapped: "light and abundance coexist") next to short essays on the village's land, beliefs and writing culture.</p>
-            <p>This is also where the system hit its limit. Four elements couldn't stretch into a broad vocabulary, and a structure made only of words had no room for the particles and adjectives a sentence needs. So I stopped inventing words from elements and changed direction: instead of building a language from nothing, I would transform an existing script into a new one.</p>
-            <p><a class="text-link strong-link" href="https://ella-space1.github.io/Thesis-Prototype1/" target="_blank" rel="noopener">Visit Prototype I ↗</a></p>
-          </div>
-        </section>
-        <div class="gallery two">
-          <figure><img class="framed" src="images/litho-p1.jpg" alt="Prototype I home: carved stone fragments on dark rock" loading="lazy"><figcaption>Exhibition home</figcaption></figure>
-          <figure><img class="framed" src="images/litho-p1-forest.jpg" alt="Prototype I Forest page: a carved stone and its reading, LIGHT + ABUNDANCE" loading="lazy"><figcaption>Fragment 001, Forest</figcaption></figure>
+        </header>
+        <figure class="object object-wide object-paper">
+          <img src="images/litho-six-words.jpg" alt="Six black word symbols built from circles, waves and arrows" loading="lazy">
+          <figcaption class="obj-label"><span class="cat">Cat. 04</span><strong>The six words</strong><span>Forest, Harvest, Hunting, Path, River, Sun. Ink, digitized, 2026</span></figcaption>
+        </figure>
+        <div class="ex-hang ex-hang-two">
+          <figure class="object">
+            <img src="images/litho-p1.jpg" alt="Prototype I home: carved stone fragments on dark rock" loading="lazy">
+            <figcaption class="obj-label"><span class="cat">Cat. 05</span><strong>Prototype I: Words on Stone</strong><span>Web exhibition, 2026 · <a class="text-link" href="https://ella-space1.github.io/Thesis-Prototype1/" target="_blank" rel="noopener">Visit ↗</a></span></figcaption>
+          </figure>
+          <figure class="object">
+            <img src="images/litho-p1-forest.jpg" alt="Prototype I Forest page: a carved stone and its reading, LIGHT + ABUNDANCE" loading="lazy">
+            <figcaption class="obj-label"><span class="cat">Cat. 06</span><strong>Fragment 001, Forest</strong><span>LIGHT + ABUNDANCE, overlapped: "light and abundance coexist"</span></figcaption>
+          </figure>
         </div>
-        <figure class="case-figure inset"><img src="images/litho-fragment-cards.jpg" alt="Printed fragment cards for Forest, Harvest and Hunting" loading="lazy"><figcaption>Fragment cards 001–003</figcaption></figure>
-
-        <section class="case-section">
-          <h2><span>05</span>From words to an alphabet</h2>
-          <div class="case-text">
-            <p>Designing a whole language in a three-week prototype wasn't realistic, so for Prototype II I narrowed the scope to a typeface. I still didn't want to simply borrow runes. I kept the four elements and used them to reshape runic letters into new forms, then mapped them to sounds by hand: A to Z, plus single signs for TH, EI and NG. Some letters took several tries, and the scribbled-out versions stay on the sheet as part of the record.</p>
-          </div>
-        </section>
-        <figure class="case-figure inset"><img src="images/litho-sound-mapping.jpg" alt="Letters drawn in red pen with Latin sounds written above each one" loading="lazy"><figcaption>Mapping letters to sounds, in red pen</figcaption></figure>
-
-        <section class="case-section">
-          <h2><span>06</span>Ink before pixels</h2>
-          <div class="case-text">
-            <p>To make the letters feel like they belonged to the village, I used tools the villagers could plausibly have had. I carved a wooden pen, made ink from coffee beans and wrote the alphabet by hand, sheet after sheet. The letterforms shifted with the ink's concentration, where strokes started and ended, how they met, and how often I dipped the pen. Once I found a concentration and a way of joining strokes that felt natural to write, that became the underlying structure of the typeface.</p>
-            <p>From there I drew the digital letterforms and built custom brushes in Procreate, adjusting tip shape and ink density to imitate other tools I imagined. I traced the results in Illustrator, mapped them to Latin keys in a font-making app and exported them as TTF files.</p>
-          </div>
-        </section>
-        <figure class="case-figure"><img src="images/litho-coffee-sheets.jpg" alt="Three sheets of the alphabet written in coffee ink beside a laptop" loading="lazy"><figcaption>Coffee-ink sheets</figcaption></figure>
-        <div class="gallery three process">
-          <figure><img class="framed" src="images/litho-alphabet-digital.jpg" alt="The full alphabet drawn as clean digital letterforms" loading="lazy"><figcaption>Digital alphabet</figcaption></figure>
-          <figure><img src="images/litho-procreate-letters.jpg" alt="The alphabet drawn in Procreate on an iPad" loading="lazy"><figcaption>Letters by brush weight in Procreate</figcaption></figure>
-          <figure><img src="images/litho-brush-studio.jpg" alt="Procreate brush studio settings with a test stroke" loading="lazy"><figcaption>Building a custom brush</figcaption></figure>
+        <div class="ex-hang ex-hang-note">
+          <figure class="object">
+            <img src="images/litho-fragment-cards.jpg" alt="Printed fragment cards for Forest, Harvest and Hunting" loading="lazy">
+            <figcaption class="obj-label"><span class="cat">Cat. 07</span><strong>Fragment cards 001–003</strong><span>Print, 2026</span></figcaption>
+          </figure>
+          <aside class="maker-note">
+            <span class="label">Maker's note</span>
+            <p>This is where the system hit its limit. Four elements couldn't stretch into a broad vocabulary, and a structure made only of words had no room for the particles and adjectives a sentence needs. So I changed direction: instead of building a language from nothing, I would transform an existing script into a new one.</p>
+          </aside>
         </div>
-
-        <section class="case-section">
-          <h2><span>07</span>Prototype II: A script you can type</h2>
-          <div class="case-text">
-            <p>Prototype II turns LithoScript into a font. It comes in five versions for different writing tools and four inks that change the fill, grain and dark areas of each letter. A type tester lets you write your own text, and the exact combination downloads as a TTF. A stroke-order drawing shows how each letter would be written by hand. The Latin keys are a way to type the script, not translations or assigned sounds.</p>
-            <p><a class="text-link strong-link" href="https://ella-space1.github.io/Prototype-II/" target="_blank" rel="noopener">Try Prototype II ↗</a></p>
-          </div>
-        </section>
-        <div class="gallery two">
-          <figure><img class="framed" src="images/litho-p2-family.jpg" alt="Prototype II writing system page showing large brush letters and writing-tool options" loading="lazy"><figcaption>Five writing tools</figcaption></figure>
-          <figure><img class="framed" src="images/litho-p2-try.jpg" alt="Prototype II type tester with HELLO typed in LithoScript" loading="lazy"><figcaption>Type tester with ink options and TTF download</figcaption></figure>
-        </div>
-
-        <section class="case-section">
-          <h2><span>08</span>What's next</h2>
-          <div class="case-text">
-            <p>LithoScript is still growing. C, J, Q, numbers and punctuation aren't mapped yet, V and W share a shape, and the ink effects are digital so far, so I still need to compare them with real tools and inks.</p>
-            <p>For the graduation show, I'm building what the village would leave behind: a carved stone inscription, an English translation on fabric, a research book, and a web archive where visitors decode the script themselves.</p>
-            <p>This project began with a simple curiosity and grew because I kept wanting to explore it. I hope it encourages others with similar interests to build worlds of their own, and that people making worlds like mine might use LithoScript to give them visual form.</p>
-            <p>The full process is documented as a page-turning book in the <a class="text-link" href="https://ella-space1.github.io/Prototype-II/living-archive.html" target="_blank" rel="noopener">Living Archive</a>.</p>
-          </div>
-        </section>
-        <figure class="case-figure"><img class="framed" src="images/litho-la.jpg" alt="The Living Archive, a page-turning process book, open to its cover" loading="lazy"><figcaption>Living Archive</figcaption></figure>
       </div>
-    </article>
+    </section>
+
+    <!-- ROOM III -->
+    <section class="room room-warm" id="room-3" data-room="3" data-name="The Scribe's Desk" data-num="Room III">
+      <div class="container">
+        <header class="room-head">
+          <p class="room-num"><span class="num">III</span> Room three</p>
+          <h2>The Scribe's Desk</h2>
+          <div class="wall-text">
+            <p>Designing a whole language in a three-week prototype wasn't realistic, so I narrowed the scope to an alphabet. I kept the four elements and used them to reshape runic letters into new forms, then mapped them to sounds by hand: A to Z, plus single signs for TH, EI and NG.</p>
+            <p>To make the letters belong to the village, I used tools the villagers could plausibly have had. I carved a wooden pen, made ink from coffee beans and wrote the alphabet sheet after sheet. The letters shifted with the ink's concentration, where strokes started and ended, and how often I dipped the pen. The way of joining strokes that felt most natural to write became the structure of the typeface.</p>
+          </div>
+        </header>
+        <div class="ex-hang ex-hang-desk">
+          <figure class="object">
+            <img src="images/litho-sound-mapping.jpg" alt="Letters drawn in red pen with Latin sounds written above each one" loading="lazy">
+            <figcaption class="obj-label"><span class="cat">Cat. 08</span><strong>Letters to sounds</strong><span>Red pen on paper. The scribbled-out tries stay on the sheet as part of the record.</span></figcaption>
+          </figure>
+          <figure class="object">
+            <img src="images/litho-coffee-sheets.jpg" alt="Three sheets of the alphabet written in coffee ink beside a laptop" loading="lazy">
+            <figcaption class="obj-label"><span class="cat">Cat. 09</span><strong>Coffee-ink sheets</strong><span>Coffee ink, carved wooden pen, paper, 2026</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROOM IV -->
+    <section class="room" id="room-4" data-room="4" data-name="The Type Room" data-num="Room IV">
+      <div class="container">
+        <header class="room-head">
+          <p class="room-num"><span class="num">IV</span> Room four</p>
+          <h2>The Type Room</h2>
+          <div class="wall-text">
+            <p>From the ink sheets I drew digital letterforms and built custom brushes in Procreate, adjusting tip shape and ink density to imitate other tools I imagined. I traced them in Illustrator, mapped them to Latin keys and exported TTF files.</p>
+            <p>Prototype II turns LithoScript into a font: five versions for different writing tools, four inks that change fill and grain, a type tester that downloads your exact combination, and a stroke-order drawing for every letter. The Latin keys are a way to type the script, not translations.</p>
+          </div>
+        </header>
+        <div class="ex-hang ex-hang-three">
+          <figure class="object object-paper">
+            <img src="images/litho-alphabet-digital.jpg" alt="The full alphabet drawn as clean digital letterforms" loading="lazy">
+            <figcaption class="obj-label"><span class="cat">Cat. 10</span><strong>Digital alphabet</strong><span>Illustrator</span></figcaption>
+          </figure>
+          <figure class="object">
+            <img src="images/litho-procreate-letters.jpg" alt="The alphabet drawn in Procreate on an iPad" loading="lazy">
+            <figcaption class="obj-label"><span class="cat">Cat. 11</span><strong>Letters by brush weight</strong><span>Procreate</span></figcaption>
+          </figure>
+          <figure class="object">
+            <img src="images/litho-brush-studio.jpg" alt="Procreate brush studio settings with a test stroke" loading="lazy">
+            <figcaption class="obj-label"><span class="cat">Cat. 12</span><strong>A custom brush</strong><span>Procreate brush studio</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="station" id="station">
+          <div class="station-head">
+            <span class="label">Station · Try it</span>
+            <h3>Write your name in LithoScript</h3>
+          </div>
+          <label class="station-input">
+            <span class="label">Type in Latin letters</span>
+            <input type="text" id="station-input" value="Ella" maxlength="24" autocomplete="off" spellcheck="false">
+          </label>
+          <p class="station-out" id="station-out" aria-live="polite">Ella</p>
+          <p class="station-foot">C, J and Q aren't mapped yet and appear as an open mark. The font is from Prototype II, Typeface draft 1.</p>
+        </div>
+
+        <div class="ex-hang ex-hang-two">
+          <figure class="object">
+            <img src="images/litho-p2-family.jpg" alt="Prototype II writing system page showing large brush letters and writing-tool options" loading="lazy">
+            <figcaption class="obj-label"><span class="cat">Cat. 13</span><strong>Prototype II: five writing tools</strong><span>Web, 2026 · <a class="text-link" href="https://ella-space1.github.io/Prototype-II/" target="_blank" rel="noopener">Try it ↗</a></span></figcaption>
+          </figure>
+          <figure class="object">
+            <img src="images/litho-p2-try.jpg" alt="Prototype II type tester with HELLO typed in LithoScript" loading="lazy">
+            <figcaption class="obj-label"><span class="cat">Cat. 14</span><strong>Type tester</strong><span>Ink options and TTF download</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROOM V -->
+    <section class="room room-warm" id="room-5" data-room="5" data-name="What Remains" data-num="Room V">
+      <div class="container">
+        <header class="room-head">
+          <p class="room-num"><span class="num">V</span> Room five</p>
+          <h2>What Remains</h2>
+          <div class="wall-text">
+            <p>For the graduation show I'm building what the village would leave behind. These plinths are reserved for four artifacts now in preparation. They will be filled here as each one is made.</p>
+          </div>
+        </header>
+        <div class="plinths">
+          <div class="plinth">
+            <div class="plinth-case"><span class="plinth-glyph" aria-hidden="true">stone</span></div>
+            <p class="obj-label"><span class="cat">Cat. 15</span><strong>Carved stone inscription</strong><span>Stone</span><span class="pending">In preparation · Spring 2027</span></p>
+          </div>
+          <div class="plinth">
+            <div class="plinth-case"><span class="plinth-glyph" aria-hidden="true">kloþ</span></div>
+            <p class="obj-label"><span class="cat">Cat. 16</span><strong>English translation on fabric</strong><span>Textile</span><span class="pending">In preparation · Spring 2027</span></p>
+          </div>
+          <div class="plinth">
+            <div class="plinth-case"><span class="plinth-glyph" aria-hidden="true">book</span></div>
+            <p class="obj-label"><span class="cat">Cat. 17</span><strong>Research book</strong><span>Print</span><span class="pending">In preparation · Spring 2027</span></p>
+          </div>
+          <div class="plinth">
+            <div class="plinth-case"><span class="plinth-glyph" aria-hidden="true">web</span></div>
+            <p class="obj-label"><span class="cat">Cat. 18</span><strong>Web archive</strong><span>Visitors decode the script themselves</span><span class="pending">In preparation · Spring 2027</span></p>
+          </div>
+        </div>
+
+        <div class="ex-hang ex-hang-note ex-exit">
+          <figure class="object">
+            <img src="images/litho-la.jpg" alt="The Living Archive, a page-turning process book, open to its cover" loading="lazy">
+            <figcaption class="obj-label"><span class="cat">Cat. 19</span><strong>The Living Archive</strong><span>Page-turning process book, web · <a class="text-link" href="https://ella-space1.github.io/Prototype-II/living-archive.html" target="_blank" rel="noopener">Open ↗</a></span></figcaption>
+          </figure>
+          <aside class="maker-note">
+            <span class="label">Maker's note</span>
+            <p>LithoScript is still growing. C, J, Q, numbers and punctuation aren't mapped yet, V and W share a shape, and the ink effects are digital so far, so I still need to compare them with real tools and inks.</p>
+            <p>This project began with a simple curiosity and grew because I kept wanting to explore it. I hope it encourages others to build worlds of their own, and that people making worlds like mine might use LithoScript to give them visual form.</p>
+          </aside>
+        </div>
+
+        <div class="ex-exit-links">
+          <span class="label">Exit</span>
+          <a class="text-link" href="https://ella-space1.github.io/Thesis-Prototype1/" target="_blank" rel="noopener">Prototype I ↗</a>
+          <a class="text-link" href="https://ella-space1.github.io/Prototype-II/" target="_blank" rel="noopener">Prototype II ↗</a>
+          <a class="text-link" href="https://ella-space1.github.io/Prototype-II/living-archive.html" target="_blank" rel="noopener">Living Archive ↗</a>
+          <a class="more-link" href="index.html#work">Back to all work</a>
+        </div>
+      </div>
+    </section>
   </main>
+
   <footer>
     <div class="container footer-inner">
       <p class="footer-name">Ella Lee</p>
@@ -149,5 +338,56 @@
       <p class="footer-small">&copy; 2026 Ella Lee · New York / Korea</p>
     </div>
   </footer>
+
+  <script>
+  (function () {
+    // write-your-name station: letters the font doesn't have yet become an open mark
+    var input = document.getElementById('station-input');
+    var out = document.getElementById('station-out');
+    var have = /[abdefghiklmnoprstuvwxyzþŋ ]/i;
+    function render() {
+      out.textContent = '';
+      var text = input.value || ' ';
+      for (var i = 0; i < text.length; i++) {
+        var ch = text[i];
+        if (have.test(ch)) { out.appendChild(document.createTextNode(ch)); }
+        else { var s = document.createElement('span'); s.className = 'unmapped'; s.textContent = '◌'; s.title = ch + ' is not mapped yet'; out.appendChild(s); }
+      }
+    }
+    input.addEventListener('input', render);
+    render();
+
+    // wayfinder: copy the floor plan, mark the room in view
+    var plan = document.querySelector('.ex-plan');
+    var slot = document.querySelector('.ex-wayfinder-plan');
+    if (plan && slot) {
+      var mini = plan.cloneNode(true);
+      mini.removeAttribute('aria-labelledby');
+      var t = mini.querySelector('title'); if (t) t.remove();
+      slot.appendChild(mini);
+    }
+    var wf = document.querySelector('.ex-wayfinder');
+    var numEl = document.querySelector('.ex-wayfinder-num');
+    var nameEl = document.querySelector('.ex-wayfinder-name');
+    var rooms = document.querySelectorAll('.room');
+    function setRoom(el) {
+      var n = el.getAttribute('data-room');
+      document.querySelectorAll('.plan-room').forEach(function (r) {
+        r.classList.toggle('is-here', r.getAttribute('data-room') === n);
+      });
+      numEl.textContent = el.getAttribute('data-num');
+      nameEl.textContent = el.getAttribute('data-name');
+      wf.classList.toggle('is-on', n !== '0');
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) setRoom(e.target); });
+      }, { rootMargin: '-45% 0px -54% 0px' });
+      rooms.forEach(function (r) { io.observe(r); });
+      var foot = document.querySelector('footer');
+      new IntersectionObserver(function (e) { wf.classList.toggle('is-off', e[0].isIntersecting); }).observe(foot);
+    }
+  })();
+  </script>
 </body>
 </html>

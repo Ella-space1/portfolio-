@@ -127,12 +127,162 @@ figcaption { font-size: .85rem; color: var(--muted); margin-top: 10px; }
 .gallery.process img { aspect-ratio: 4 / 3; object-fit: cover; }
 .gallery.process img.framed { object-fit: contain; background: #fff; }
 
+/* ---------- LithoScript online exhibition ---------- */
+@font-face { font-family: 'LithoScript'; src: url('fonts/lithoscript.woff2') format('woff2'); font-display: swap; }
+.exhibition { --stone: #24221e; --stone-2: #34312b; --stone-ink: #ece6d8; --stone-muted: #a49c8c; --warm: #ebe6db; }
+.room { padding: 112px 0 104px; border-top: 1px solid var(--rule); scroll-margin-top: 64px; }
+.room-dark { background: var(--stone); color: var(--stone-ink); border-top-color: var(--stone); }
+.room-warm { background: var(--warm); }
+
+/* entrance */
+.ex-entrance { padding-top: 140px; border-top: 0; }
+.ex-kicker { margin-bottom: 18px; }
+.ex-title { font-family: var(--serif); font-weight: 400; font-size: clamp(3.2rem, 9vw, 8.5rem); line-height: .92; letter-spacing: -.025em; margin-bottom: 48px; }
+.ex-title em { display: block; color: var(--accent); padding-left: 1.2em; }
+.ex-entrance-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 56px; align-items: end; }
+.ex-entrance-img img { aspect-ratio: 4 / 3; object-fit: cover; }
+.ex-entrance-text > p { max-width: 46ch; font-size: 1.05rem; }
+.ex-entrance-text > p.lede { font-size: clamp(1.6rem, 2.8vw, 2.3rem); max-width: 22ch; }
+.ex-entrance-text > p + p { margin-top: 1.1em; }
+.ex-entrance-text .details { margin-top: 32px; }
+
+/* floor plan */
+.ex-plan-wrap { margin-top: 96px; }
+.ex-plan-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid var(--ink); padding-bottom: 12px; margin-bottom: 32px; }
+.ex-plan-head h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1; }
+.ex-plan-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.ex-plan { width: 100%; height: auto; display: block; overflow: visible; }
+.plan-room { fill: var(--paper); stroke: var(--ink); stroke-width: 2; transition: fill .3s; }
+.plan-room.plan-dark { fill: var(--stone, #24221e); }
+.ex-plan a:hover .plan-room { fill: var(--paper-2); }
+.ex-plan a:hover .plan-room.plan-dark { fill: #3a362f; }
+.plan-room.is-here { fill: #ead8c8; }
+.plan-room.plan-dark.is-here { fill: #5a3a26; }
+.plan-obj rect, .plan-obj ellipse, .plan-obj circle { fill: none; stroke: var(--muted); stroke-width: 1; }
+.plan-obj ellipse { stroke: var(--stone-muted, #a49c8c); }
+.plan-plinth rect { fill: none; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 3 3; }
+.plan-door line { stroke: var(--paper); stroke-width: 5; }
+.plan-path { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 2 6; stroke-linecap: round; }
+.plan-arrow { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+.plan-hatch { stroke: var(--rule); }
+.plan-label text { font-family: var(--sans); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; fill: var(--ink-2); pointer-events: none; }
+.plan-label .plan-num { font-family: var(--serif); font-size: 26px; letter-spacing: 0; text-transform: none; fill: var(--accent); }
+.plan-label .plan-on-dark { fill: var(--stone-ink, #ece6d8); }
+.plan-label .plan-num-dark { fill: #d49a6e; }
+.plan-label .plan-small { font-size: 10px; fill: var(--muted); }
+.ex-tour { list-style: none; border-top: 1px solid var(--rule); }
+.ex-tour a { display: grid; grid-template-columns: 2.4em minmax(0, 1fr); column-gap: 8px; padding: 14px 0; border-bottom: 1px solid var(--rule); transition: color .2s; }
+.ex-tour .num { grid-row: span 2; font-size: 1.4rem; line-height: 1.1; }
+.ex-tour strong { font-family: var(--serif); font-weight: 400; font-size: 1.45rem; line-height: 1.1; }
+.ex-tour span:last-child { color: var(--ink-2); font-size: .95rem; }
+.ex-tour a:hover strong { color: var(--accent); }
+
+/* room head and wall text */
+.room-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 0 64px; margin-bottom: 64px; }
+.room-num { grid-column: 1; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); display: flex; align-items: baseline; gap: 12px; }
+.room-num .num { font-size: 2.4rem; line-height: 1; letter-spacing: 0; }
+.room-head h2 { grid-column: 1; font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 5vw, 4.6rem); line-height: .95; letter-spacing: -.02em; margin-top: 14px; }
+.wall-text { grid-column: 2; grid-row: 1 / span 2; align-self: end; }
+.wall-text p { max-width: 62ch; font-size: 1.05rem; }
+.wall-text p + p, .wall-text p + ol { margin-top: 1.1em; }
+.rules { margin-left: 1.3em; max-width: 62ch; }
+.rules li + li { margin-top: .35em; }
+.room-dark .room-num, .room-dark .obj-label span, .room-dark .label { color: var(--stone-muted); }
+.room-dark .room-num .num { color: #d49a6e; }
+.room-dark .text-link { text-decoration-color: var(--stone-muted); }
+.room-dark .text-link:hover { color: #d49a6e; }
+
+/* hung objects and tombstone labels */
+.ex-hang { display: grid; gap: 48px 32px; align-items: start; margin-top: 56px; }
+.ex-hang:first-child { margin-top: 0; }
+.ex-hang-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ex-hang-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ex-hang-three img { aspect-ratio: 4 / 3; object-fit: cover; }
+.ex-hang-three .object-paper img { object-fit: contain; background: #fff; }
+.ex-hang-valley { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, .9fr); }
+.ex-hang-desk { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+.ex-hang-note { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: end; }
+.object img { box-shadow: 0 1px 2px rgba(28, 27, 24, .08), 0 18px 40px -24px rgba(28, 27, 24, .45); }
+.room-dark .object img { box-shadow: 0 24px 48px -24px rgba(0, 0, 0, .8); }
+.object-wide { max-width: 520px; margin: 0 auto; }
+.object-paper img { background: #fff; }
+.obj-label { display: grid; gap: 2px; margin-top: 14px; padding-left: 12px; border-left: 1px solid var(--accent); font-size: .85rem; color: var(--muted); max-width: 44ch; }
+.obj-label .cat { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; }
+.obj-label strong { font-family: var(--serif); font-weight: 400; font-size: 1.2rem; line-height: 1.2; color: var(--ink); }
+.room-dark .obj-label strong { color: var(--stone-ink); }
+.ai-tag { justify-self: start; margin-top: 6px; font-size: .68rem !important; letter-spacing: .12em; text-transform: uppercase; color: var(--accent) !important; border: 1px solid currentColor; padding: 1px 7px; }
+
+/* maker's note */
+.maker-note { margin: 56px 0 0 calc((100% - 64px) / 3 + 64px); max-width: 62ch; padding-top: 16px; border-top: 1px solid var(--rule); }
+.maker-note p + p { margin-top: .8em; }
+.maker-note p { font-family: var(--serif); font-style: italic; font-size: clamp(1.25rem, 1.8vw, 1.55rem); line-height: 1.3; margin-top: 10px; }
+.ex-hang-note .maker-note { margin: 0; }
+.room-dark .maker-note { border-top-color: var(--stone-2); }
+
+/* station */
+.station { margin: 80px 0; padding: 32px; border: 1px solid var(--ink); background: var(--paper); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 48px; }
+.station-head h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 2.6vw, 2.2rem); line-height: 1.05; margin-top: 8px; }
+.station-input { grid-column: 1; display: grid; gap: 6px; align-self: start; }
+.station-input input { font: inherit; font-size: 1.2rem; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--ink); padding: 6px 0; border-radius: 0; width: 100%; }
+.station-input input:focus { outline: none; border-bottom-color: var(--accent); }
+.station-out { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-family: 'LithoScript', var(--serif); font-size: clamp(3.4rem, 9vw, 8rem); line-height: 1.1; color: var(--accent); overflow-wrap: anywhere; min-height: 1.1em; }
+.station-out .unmapped { font-family: var(--sans); color: var(--rule); }
+.station-foot { grid-column: 1 / -1; font-size: .85rem; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 12px; }
+
+/* plinths */
+.plinths { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-bottom: 104px; }
+.plinth-case { aspect-ratio: 1 / 1; border: 1px dashed var(--accent); display: grid; place-items: center; background: repeating-linear-gradient(45deg, transparent 0 10px, rgba(139, 74, 38, .05) 10px 11px); }
+.plinth-glyph { font-family: 'LithoScript', var(--serif); font-size: clamp(2rem, 4vw, 3.4rem); color: var(--accent); opacity: .55; }
+.pending { margin-top: 6px; color: var(--accent) !important; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; }
+
+/* exit */
+.ex-exit-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 28px; border-top: 1px solid var(--ink); margin-top: 80px; padding-top: 24px; }
+.ex-exit-links .more-link { margin-left: auto; }
+
+/* wayfinder */
+.ex-wayfinder { position: fixed; z-index: 9; right: var(--gutter); bottom: 24px; width: 196px; background: rgba(243, 240, 233, .94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid var(--rule); padding: 12px 12px 10px; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .3s, transform .3s; }
+.ex-wayfinder.is-on:not(.is-off) { opacity: 1; transform: none; pointer-events: auto; }
+.ex-wayfinder .plan-label, .ex-wayfinder .plan-obj, .ex-wayfinder .plan-plinth { display: none; }
+.ex-wayfinder .plan-room { stroke-width: 4; }
+.ex-wayfinder .plan-door line { stroke-width: 10; }
+.ex-wayfinder .plan-path { stroke-width: 4; stroke-dasharray: 4 10; }
+.ex-wayfinder .plan-arrow { stroke-width: 4; }
+.ex-wayfinder-text { margin-top: 8px; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); line-height: 1.3; }
+.ex-wayfinder-name { display: block; font-family: var(--serif); font-size: 1.15rem; letter-spacing: 0; text-transform: none; color: var(--ink); }
+
 /* footer */
 footer { border-top: 1px solid var(--ink); padding: 40px 0 32px; font-size: .9rem; color: var(--ink-2); }
 .footer-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 40px; align-items: end; }
 .footer-name { font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1; color: var(--ink); }
 .footer-links { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: flex-end; }
 .footer-small { grid-column: 1 / -1; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+@media (max-width: 1024px) {
+  .ex-entrance-grid, .ex-plan-grid { grid-template-columns: 1fr; gap: 40px; }
+  .station { grid-template-columns: 1fr; }
+  .station-out { grid-column: 1; grid-row: auto; }
+  .plinths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+  .room { padding: 72px 0 72px; scroll-margin-top: 96px; }
+  .ex-entrance { padding-top: 104px; }
+  .ex-title { margin-bottom: 32px; }
+  .ex-title em { padding-left: .6em; }
+  .ex-plan-wrap { margin-top: 64px; }
+  .room-head { grid-template-columns: 1fr; margin-bottom: 40px; }
+  .wall-text { grid-column: 1; grid-row: auto; margin-top: 24px; }
+  .ex-hang, .ex-hang-two, .ex-hang-three, .ex-hang-valley, .ex-hang-desk, .ex-hang-note { grid-template-columns: 1fr; gap: 40px; }
+  .ex-hang-valley .object-tall img { max-width: 78%; }
+  .maker-note { margin-left: 0; }
+  .station { padding: 20px; margin: 56px 0; }
+  .plinths { gap: 20px; margin-bottom: 64px; }
+  .ex-exit-links .more-link { margin-left: 0; width: 100%; margin-top: 12px; }
+  .ex-wayfinder { top: 56px; bottom: auto; left: 0; right: 0; width: auto; padding: 8px var(--gutter); border: 0; border-bottom: 1px solid var(--rule); transform: translateY(-6px); }
+  .ex-wayfinder-plan { display: none; }
+  .ex-wayfinder-text { margin: 0; display: flex; gap: 10px; align-items: baseline; }
+  .ex-wayfinder-name { display: inline; font-size: 1.05rem; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
